@@ -1,11 +1,12 @@
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login, user } = useContext(AppContext);
+  const { registerUser, loginUser, user, loading } = useContext(AppContext);
   const [isSignUp, setIsSignUp] = useState(false);
+  const [error, setError] = useState('');
   
   const [formData, setFormData] = useState({
     name: '',
@@ -14,52 +15,53 @@ const Login = () => {
   });
 
   // Redirect if already logged in
-  if (user) {
-    navigate('/');
-    return null;
-  }
+  useEffect(() => {
+    if (user) {
+      navigate('/');
+    }
+  }, [user, navigate]);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    setError(''); // Clear error on input change
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     
     if (isSignUp) {
       // Sign up
       if (!formData.name || !formData.email || !formData.password) {
-        alert('Please fill all fields');
+        setError('Please fill all fields');
         return;
       }
-      login({
-        name: formData.name,
-        email: formData.email,
-        phone: '',
-        address: '',
-        gender: '',
-        birthday: '',
-      });
+      
+      const result = await registerUser(formData.name, formData.email, formData.password);
+      
+      if (result.success) {
+        navigate('/');
+      } else {
+        setError(result.message);
+      }
     } else {
       // Login
       if (!formData.email || !formData.password) {
-        alert('Please fill all fields');
+        setError('Please fill all fields');
         return;
       }
-      login({
-        name: formData.email.split('@')[0],
-        email: formData.email,
-        phone: '',
-        address: '',
-        gender: '',
-        birthday: '',
-      });
+      
+      const result = await loginUser(formData.email, formData.password);
+      
+      if (result.success) {
+        navigate('/');
+      } else {
+        setError(result.message);
+      }
     }
-    
-    navigate('/');
   };
 
   return (
@@ -79,6 +81,13 @@ const Login = () => {
             </p>
           </div>
 
+          {/* Error Message */}
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-red-600 text-sm">{error}</p>
+            </div>
+          )}
+
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
             {isSignUp && (
@@ -94,6 +103,7 @@ const Login = () => {
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   placeholder="Enter your full name"
                   required={isSignUp}
+                  disabled={loading}
                 />
               </div>
             )}
@@ -110,6 +120,7 @@ const Login = () => {
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 placeholder="Enter your email"
                 required
+                disabled={loading}
               />
             </div>
 
@@ -125,14 +136,16 @@ const Login = () => {
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 placeholder="Enter your password"
                 required
+                disabled={loading}
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
+              disabled={loading}
+              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSignUp ? 'Create Account' : 'Login'}
+              {loading ? 'Please wait...' : (isSignUp ? 'Create Account' : 'Login')}
             </button>
           </form>
 
@@ -141,8 +154,13 @@ const Login = () => {
             <p className="text-textMuted text-sm">
               {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
               <button
-                onClick={() => setIsSignUp(!isSignUp)}
+                onClick={() => {
+                  setIsSignUp(!isSignUp);
+                  setError('');
+                  setFormData({ name: '', email: '', password: '' });
+                }}
                 className="text-primary font-medium hover:underline"
+                disabled={loading}
               >
                 {isSignUp ? 'Login here' : 'Sign up here'}
               </button>

@@ -25,7 +25,7 @@ const doctors = [
     experience: "8 Years",
     about: "Dr. Richard James is an experienced general physician focused on preventive care, early diagnosis, and patient-friendly treatment plans.",
     fee: 50,
-    image: "/doctors/doctor1.png",
+    image: "/doctors/doctor1.jpg",
     available: true
   },
   {
@@ -35,7 +35,7 @@ const doctors = [
     experience: "10 Years",
     about: "Dr. Emily Larson specializes in women's health with a compassionate approach to gynecological care and wellness.",
     fee: 60,
-    image: "/doctors/doctor2.png",
+    image: "/doctors/doctor2.jpg",
     available: true
   },
   {
@@ -45,7 +45,7 @@ const doctors = [
     experience: "7 Years",
     about: "Dr. Sarah Patel is a skilled dermatologist offering treatments for skin, hair, and cosmetic concerns with evidence-based care.",
     fee: 55,
-    image: "/doctors/doctor3.png",
+    image: "/doctors/doctor3.jpg",
     available: true
   },
   {
@@ -55,7 +55,7 @@ const doctors = [
     experience: "12 Years",
     about: "Dr. Andrew Williams provides expert care in digestive health, focusing on diagnosis and treatment of GI disorders.",
     fee: 70,
-    image: "/doctors/doctor4.png",
+    image: "/doctors/doctor4.jpg",
     available: true
   },
   {
@@ -65,7 +65,7 @@ const doctors = [
     experience: "9 Years",
     about: "Dr. Amelia Hill is dedicated to improving digestive wellness through personalized treatment and patient education.",
     fee: 65,
-    image: "/doctors/doctor5.png",
+    image: "/doctors/doctor5.jpg",
     available: true
   },
   {
@@ -75,7 +75,7 @@ const doctors = [
     experience: "11 Years",
     about: "Dr. Ryan Martinez offers comprehensive obstetric and gynecological services with a patient-centered approach.",
     fee: 60,
-    image: "/doctors/doctor6.png",
+    image: "/doctors/doctor6.jpg",
     available: true
   },
   {
@@ -85,7 +85,7 @@ const doctors = [
     experience: "6 Years",
     about: "Dr. Priya Sharma is a caring pediatrician committed to children's health, growth, and development.",
     fee: 45,
-    image: "/doctors/doctor7.png",
+    image: "/doctors/doctor7.jpg",
     available: true
   },
   {
@@ -95,7 +95,7 @@ const doctors = [
     experience: "15 Years",
     about: "Dr. Arjun Mehta specializes in neurological disorders, offering advanced diagnostics and treatment plans.",
     fee: 80,
-    image: "/doctors/doctor8.png",
+    image: "/doctors/doctor8.jpg",
     available: true
   },
   {
@@ -105,7 +105,7 @@ const doctors = [
     experience: "8 Years",
     about: "Dr. Kavya Nair provides comprehensive dermatological care for medical and cosmetic skin concerns.",
     fee: 55,
-    image: "/doctors/doctor9.png",
+    image: "/doctors/doctor9.jpg",
     available: true
   },
   {
@@ -115,7 +115,7 @@ const doctors = [
     experience: "5 Years",
     about: "Dr. Rohan Kapoor delivers quality primary care with a focus on holistic wellness and preventive medicine.",
     fee: 40,
-    image: "/doctors/doctor10.png",
+    image: "/doctors/doctor10.jpg",
     available: true
   },
   {
@@ -125,7 +125,7 @@ const doctors = [
     experience: "9 Years",
     about: "Dr. Meera Iyer is passionate about providing compassionate and comprehensive pediatric healthcare.",
     fee: 45,
-    image: "/doctors/doctor11.png",
+    image: "/doctors/doctor11.jpg",
     available: true
   },
   {
@@ -135,7 +135,7 @@ const doctors = [
     experience: "13 Years",
     about: "Dr. Kabir Joshi offers expert neurological care for conditions affecting the brain, spine, and nervous system.",
     fee: 75,
-    image: "/doctors/doctor12.png",
+    image: "/doctors/doctor12.jpg",
     available: true
   }
 ];

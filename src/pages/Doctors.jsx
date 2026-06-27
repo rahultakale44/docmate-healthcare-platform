@@ -1,27 +1,45 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useLocation } from 'react-router-dom';
 import DoctorCard from '../components/DoctorCard';
-import { doctors, specialities } from '../data/doctors';
+import { AppContext } from '../context/AppContext';
+
+const specialities = [
+  "General Physician",
+  "Gynecologist",
+  "Dermatologist",
+  "Pediatrician",
+  "Neurologist",
+  "Gastroenterologist"
+];
 
 const Doctors = () => {
   const location = useLocation();
+  const { doctors, loadDoctors, loading } = useContext(AppContext);
   const [selectedSpeciality, setSelectedSpeciality] = useState('');
-  const [filteredDoctors, setFilteredDoctors] = useState(doctors);
+  const [filteredDoctors, setFilteredDoctors] = useState([]);
 
+  // Load doctors on mount if not already loaded
   useEffect(() => {
-    // Check if speciality was passed via navigation state
+    if (doctors.length === 0) {
+      loadDoctors();
+    }
+  }, []);
+
+  // Check if speciality was passed via navigation state
+  useEffect(() => {
     if (location.state?.speciality) {
       setSelectedSpeciality(location.state.speciality);
     }
   }, [location.state]);
 
+  // Filter doctors based on selected speciality
   useEffect(() => {
     if (selectedSpeciality) {
       setFilteredDoctors(doctors.filter(doc => doc.speciality === selectedSpeciality));
     } else {
       setFilteredDoctors(doctors);
     }
-  }, [selectedSpeciality]);
+  }, [selectedSpeciality, doctors]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -65,10 +83,15 @@ const Doctors = () => {
 
           {/* Doctor Grid */}
           <div className="flex-1">
-            {filteredDoctors.length > 0 ? (
+            {loading ? (
+              <div className="text-center py-12">
+                <div className="inline-block w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <p className="mt-4 text-textMuted">Loading doctors...</p>
+              </div>
+            ) : filteredDoctors.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredDoctors.map((doctor) => (
-                  <DoctorCard key={doctor.id} doctor={doctor} />
+                  <DoctorCard key={doctor._id} doctor={doctor} />
                 ))}
               </div>
             ) : (

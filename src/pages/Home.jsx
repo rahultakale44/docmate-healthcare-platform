@@ -1,10 +1,20 @@
+import { useContext, useEffect } from 'react';
 import Hero from '../components/Hero';
 import SpecialityMenu from '../components/SpecialityMenu';
 import DoctorCard from '../components/DoctorCard';
 import CTA from '../components/CTA';
-import { doctors } from '../data/doctors';
+import { AppContext } from '../context/AppContext';
 
 const Home = () => {
+  const { doctors, loadDoctors, loading } = useContext(AppContext);
+
+  // Load doctors on mount if not already loaded
+  useEffect(() => {
+    if (doctors.length === 0) {
+      loadDoctors();
+    }
+  }, []);
+
   // Show only first 8 doctors on home page
   const topDoctors = doctors.slice(0, 8);
 
@@ -28,11 +38,22 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {topDoctors.map((doctor) => (
-              <DoctorCard key={doctor.id} doctor={doctor} />
-            ))}
-          </div>
+          {loading ? (
+            <div className="text-center py-12">
+              <div className="inline-block w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+              <p className="mt-4 text-textMuted">Loading doctors...</p>
+            </div>
+          ) : topDoctors.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {topDoctors.map((doctor) => (
+                <DoctorCard key={doctor._id} doctor={doctor} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-textMuted">No doctors available</p>
+            </div>
+          )}
         </div>
 
         {/* CTA Section */}

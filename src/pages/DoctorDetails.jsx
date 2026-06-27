@@ -1,22 +1,35 @@
 import { useState, useContext, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
-import { doctors } from '../data/doctors';
 import DoctorImageFallback from '../components/DoctorImageFallback';
 
 const DoctorDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user, bookAppointment } = useContext(AppContext);
+  const { user, doctors, loadDoctors, bookAppointment: bookAppointmentAPI, loading } = useContext(AppContext);
   
-  const doctor = doctors.find(doc => doc.id === parseInt(id));
+  const [doctor, setDoctor] = useState(null);
   const [imageError, setImageError] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
-
-  // Generate next 7 days
   const [bookingDays, setBookingDays] = useState([]);
 
+  // Load doctors if not already loaded
+  useEffect(() => {
+    if (doctors.length === 0) {
+      loadDoctors();
+    }
+  }, []);
+
+  // Find doctor from context
+  useEffect(() => {
+    if (doctors.length > 0) {
+      const foundDoctor = doctors.find(doc => doc._id === id);
+      setDoctor(foundDoctor);
+    }
+  }, [id, doctors]);
+
+  // Generate next 7 days
   useEffect(() => {
     const days = [];
     const today = new Date();
@@ -44,7 +57,7 @@ const DoctorDetails = () => {
     };
   };
 
-  const handleBooking = () => {
+  const handleBooking = async () => {
     if (!user) {
       navigate('/login');
       return;
@@ -55,20 +68,29 @@ const DoctorDetails = () => {
       return;
     }
 
-    const appointmentData = {
-      doctorId: doctor.id,
-      doctorName: doctor.name,
-      doctorImage: doctor.image,
-      speciality: doctor.speciality,
-      date: selectedDate.toLocaleDateString(),
-      time: selectedTime,
-      fee: doctor.fee,
-    };
+    // Format date as MM/DD/YYYY
+    const formattedDate = selectedDate.toLocaleDateString('en-US');
 
-    bookAppointment(appointmentData);
-    alert('Appointment booked successfully!');
-    navigate('/my-appointments');
+    const result = await bookAppointmentAPI(doctor._id, formattedDate, selectedTime);
+    
+    if (result.success) {
+      alert('Appointment booked successfully!');
+      navigate('/my-appointments');
+    } else {
+      alert(result.message || 'Failed to book appointment');
+    }
   };
+
+  if (loading && !doctor) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-4 text-textMuted">Loading doctor details...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!doctor) {
     return (
@@ -193,9 +215,10 @@ const DoctorDetails = () => {
           {/* Book Button */}
           <button
             onClick={handleBooking}
-            className="w-full md:w-auto bg-primary text-white px-12 py-3 rounded-full font-semibold hover:bg-blue-600 transition"
+            disabled={loading}
+            className="w-full md:w-auto bg-primary text-white px-12 py-3 rounded-full font-semibold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Book an Appointment
+            {loading ? 'Booking...' : 'Book an Appointment'}
           </button>
         </div>
       </div>

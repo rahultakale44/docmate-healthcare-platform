@@ -3,9 +3,9 @@ import { Navigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
 
 const ProtectedRoute = ({ children }) => {
-  const { user } = useContext(AppContext);
+  const { token } = useContext(AppContext);
 
-  if (!user) {
+  if (!token) {
     return <Navigate to="/login" replace />;
   }
 

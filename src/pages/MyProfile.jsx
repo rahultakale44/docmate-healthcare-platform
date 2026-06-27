@@ -1,17 +1,33 @@
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { AppContext } from '../context/AppContext';
 
 const MyProfile = () => {
-  const { user, updateUserProfile } = useContext(AppContext);
+  const { user, updateUserProfile, loadUserProfile, loading } = useContext(AppContext);
   const [isEdit, setIsEdit] = useState(false);
   const [formData, setFormData] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
-    phone: user?.phone || '',
-    address: user?.address || '',
-    gender: user?.gender || '',
-    birthday: user?.birthday || '',
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    gender: '',
+    dob: '',
   });
+
+  // Load user profile on mount
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
+        address: user.address || '',
+        gender: user.gender || '',
+        dob: user.dob || '',
+      });
+    } else {
+      loadUserProfile();
+    }
+  }, [user]);
 
   const handleChange = (e) => {
     setFormData({
@@ -20,9 +36,34 @@ const MyProfile = () => {
     });
   };
 
-  const handleSave = () => {
-    updateUserProfile(formData);
+  const handleSave = async () => {
+    const result = await updateUserProfile({
+      name: formData.name,
+      phone: formData.phone,
+      address: formData.address,
+      gender: formData.gender,
+      dob: formData.dob,
+    });
+
+    if (result.success) {
+      setIsEdit(false);
+    } else {
+      alert(result.message || 'Failed to update profile');
+    }
+  };
+
+  const handleCancel = () => {
     setIsEdit(false);
+    if (user) {
+      setFormData({
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
+        address: user.address || '',
+        gender: user.gender || '',
+        dob: user.dob || '',
+      });
+    }
   };
 
   return (
@@ -35,7 +76,8 @@ const MyProfile = () => {
             {!isEdit && (
               <button
                 onClick={() => setIsEdit(true)}
-                className="bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-blue-600 transition"
+                disabled={loading}
+                className="bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-blue-600 transition disabled:opacity-50"
               >
                 Edit
               </button>
@@ -61,7 +103,7 @@ const MyProfile = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  disabled={!isEdit}
+                  disabled={!isEdit || loading}
                   className={`w-full px-4 py-3 border rounded-lg ${
                     isEdit 
                       ? 'border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary' 
@@ -92,7 +134,7 @@ const MyProfile = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  disabled={!isEdit}
+                  disabled={!isEdit || loading}
                   className={`w-full px-4 py-3 border rounded-lg ${
                     isEdit 
                       ? 'border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary' 
@@ -108,10 +150,10 @@ const MyProfile = () => {
                 </label>
                 <input
                   type="date"
-                  name="birthday"
-                  value={formData.birthday}
+                  name="dob"
+                  value={formData.dob}
                   onChange={handleChange}
-                  disabled={!isEdit}
+                  disabled={!isEdit || loading}
                   className={`w-full px-4 py-3 border rounded-lg ${
                     isEdit 
                       ? 'border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary' 
@@ -128,7 +170,7 @@ const MyProfile = () => {
                   name="gender"
                   value={formData.gender}
                   onChange={handleChange}
-                  disabled={!isEdit}
+                  disabled={!isEdit || loading}
                   className={`w-full px-4 py-3 border rounded-lg ${
                     isEdit 
                       ? 'border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary' 
@@ -151,7 +193,7 @@ const MyProfile = () => {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                disabled={!isEdit}
+                disabled={!isEdit || loading}
                 rows="3"
                 className={`w-full px-4 py-3 border rounded-lg ${
                   isEdit 
@@ -166,23 +208,15 @@ const MyProfile = () => {
               <div className="flex space-x-4">
                 <button
                   onClick={handleSave}
-                  className="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
+                  disabled={loading}
+                  className="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 transition disabled:opacity-50"
                 >
-                  Save Information
+                  {loading ? 'Saving...' : 'Save Information'}
                 </button>
                 <button
-                  onClick={() => {
-                    setIsEdit(false);
-                    setFormData({
-                      name: user?.name || '',
-                      email: user?.email || '',
-                      phone: user?.phone || '',
-                      address: user?.address || '',
-                      gender: user?.gender || '',
-                      birthday: user?.birthday || '',
-                    });
-                  }}
-                  className="bg-gray-200 text-textPrimary px-8 py-3 rounded-lg font-semibold hover:bg-gray-300 transition"
+                  onClick={handleCancel}
+                  disabled={loading}
+                  className="bg-gray-200 text-textPrimary px-8 py-3 rounded-lg font-semibold hover:bg-gray-300 transition disabled:opacity-50"
                 >
                   Cancel
                 </button>

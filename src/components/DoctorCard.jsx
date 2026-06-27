@@ -7,7 +7,7 @@ const DoctorCard = ({ doctor }) => {
   const [imageError, setImageError] = useState(false);
 
   const handleClick = () => {
-    navigate(`/doctors/${doctor.id}`);
+    navigate(`/doctors/${doctor._id}`);
   };
 
   return (
