@@ -7,6 +7,7 @@ const Login = () => {
   const { registerUser, loginUser, user, loading } = useContext(AppContext);
   const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   
   const [formData, setFormData] = useState({
     name: '',
@@ -27,11 +28,13 @@ const Login = () => {
       [e.target.name]: e.target.value,
     });
     setError(''); // Clear error on input change
+    setSuccessMessage(''); // Clear success message on input change
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccessMessage('');
     
     if (isSignUp) {
       // Sign up
@@ -43,7 +46,11 @@ const Login = () => {
       const result = await registerUser(formData.name, formData.email, formData.password);
       
       if (result.success) {
-        navigate('/');
+        // Show success message and switch to login mode
+        setSuccessMessage(result.message);
+        setIsSignUp(false);
+        // Clear password field for security
+        setFormData({ ...formData, password: '' });
       } else {
         setError(result.message);
       }
@@ -57,11 +64,19 @@ const Login = () => {
       const result = await loginUser(formData.email, formData.password);
       
       if (result.success) {
+        // User will be redirected by useEffect when user state updates
         navigate('/');
       } else {
         setError(result.message);
       }
     }
+  };
+
+  const handleToggleMode = () => {
+    setIsSignUp(!isSignUp);
+    setError('');
+    setSuccessMessage('');
+    setFormData({ name: '', email: '', password: '' });
   };
 
   return (
@@ -80,6 +95,13 @@ const Login = () => {
               }
             </p>
           </div>
+
+          {/* Success Message */}
+          {successMessage && (
+            <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <p className="text-green-600 text-sm">{successMessage}</p>
+            </div>
+          )}
 
           {/* Error Message */}
           {error && (
@@ -154,11 +176,7 @@ const Login = () => {
             <p className="text-textMuted text-sm">
               {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
               <button
-                onClick={() => {
-                  setIsSignUp(!isSignUp);
-                  setError('');
-                  setFormData({ name: '', email: '', password: '' });
-                }}
+                onClick={handleToggleMode}
                 className="text-primary font-medium hover:underline"
                 disabled={loading}
               >

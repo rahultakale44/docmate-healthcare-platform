@@ -5,6 +5,11 @@ const doctorSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
   speciality: {
     type: String,
     required: true
@@ -24,6 +29,10 @@ const doctorSchema = new mongoose.Schema({
   fee: {
     type: Number,
     required: true
+  },
+  address: {
+    line1: { type: String, default: '' },
+    line2: { type: String, default: '' }
   },
   image: {
     type: String,

@@ -43,12 +43,12 @@ const AppContextProvider = ({ children }) => {
       const response = await api.post('/api/user/register', { name, email, password });
       
       if (response.data.success) {
-        const { token: newToken, user: newUser } = response.data;
-        setToken(newToken);
-        setUser(newUser);
-        localStorage.setItem('docmate_token', newToken);
-        localStorage.setItem('docmate_user', JSON.stringify(newUser));
-        return { success: true, message: response.data.message };
+        // Do NOT log in user after registration
+        // Just return success message
+        return { 
+          success: true, 
+          message: 'Account created successfully. Please login.' 
+        };
       }
     } catch (error) {
       return { 
