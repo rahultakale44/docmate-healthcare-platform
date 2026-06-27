@@ -46,6 +46,32 @@ const appointmentSchema = new mongoose.Schema({
   isCompleted: {
     type: Boolean,
     default: false
+  },
+  appointmentMode: {
+    type: String,
+    enum: ['Clinic Visit', 'Video Consultation'],
+    default: 'Clinic Visit'
+  },
+  meetingLink: {
+    type: String,
+    default: ''
+  },
+  whatsappLink: {
+    type: String,
+    default: ''
+  },
+  paymentStatus: {
+    type: String,
+    enum: ['Pending', 'Paid', 'Failed'],
+    default: 'Pending'
+  },
+  paymentMethod: {
+    type: String,
+    default: ''
+  },
+  transactionId: {
+    type: String,
+    default: ''
   }
 }, { timestamps: true });
 

@@ -52,6 +52,10 @@ const doctorSchema = new mongoose.Schema({
   slots_booked: {
     type: Object,
     default: {}
+  },
+  whatsappNumber: {
+    type: String,
+    default: ''
   }
 }, { timestamps: true });
 

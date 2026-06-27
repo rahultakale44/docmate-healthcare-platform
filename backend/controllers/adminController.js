@@ -39,6 +39,16 @@ const getDashboard = async (req, res) => {
     const totalAppointments = await Appointment.countDocuments();
     const completedAppointments = await Appointment.countDocuments({ isCompleted: true });
     const cancelledAppointments = await Appointment.countDocuments({ cancelled: true });
+    const pendingAppointments = await Appointment.countDocuments({
+      isCompleted: false,
+      cancelled: false
+    });
+
+    const revenueResult = await Appointment.aggregate([
+      { $match: { isCompleted: true, cancelled: false } },
+      { $group: { _id: null, total: { $sum: '$amount' } } }
+    ]);
+    const totalRevenue = revenueResult[0]?.total || 0;
 
     // Get latest 5 appointments
     const latestAppointments = await Appointment.find()
@@ -55,6 +65,8 @@ const getDashboard = async (req, res) => {
         totalAppointments,
         completedAppointments,
         cancelledAppointments,
+        pendingAppointments,
+        totalRevenue,
         latestAppointments
       }
     });
@@ -194,21 +206,58 @@ const completeAppointment = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const appointment = await Appointment.findByIdAndUpdate(
-      id,
-      { isCompleted: true },
-      { new: true }
-    ).populate('doctorId', 'name speciality image');
+    const appointment = await Appointment.findById(id);
 
     if (!appointment) {
       return res.status(404).json({ success: false, message: 'Appointment not found' });
     }
 
+    if (appointment.isCompleted) {
+      return res.status(400).json({ success: false, message: 'Appointment already completed' });
+    }
+
+    if (appointment.cancelled) {
+      return res.status(400).json({ success: false, message: 'Cannot complete a cancelled appointment' });
+    }
+
+    appointment.isCompleted = true;
+    await appointment.save();
+
+    const doctor = await Doctor.findById(appointment.doctorId);
+    if (doctor) {
+      doctor.earnings = (doctor.earnings || 0) + appointment.amount;
+      await doctor.save();
+    }
+
+    const updated = await Appointment.findById(id)
+      .populate('doctorId', 'name speciality image');
+
     res.json({
       success: true,
       message: 'Appointment marked as completed',
-      appointment
+      appointment: updated
     });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// Get all users/patients
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select('-password').sort({ createdAt: -1 });
+
+    const usersWithCounts = await Promise.all(
+      users.map(async (user) => {
+        const totalAppointments = await Appointment.countDocuments({ userId: user._id });
+        return {
+          ...user.toObject(),
+          totalAppointments
+        };
+      })
+    );
+
+    res.json({ success: true, users: usersWithCounts });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -222,5 +271,6 @@ module.exports = {
   updateDoctorAvailability,
   getAllAppointments,
   cancelAppointment,
-  completeAppointment
+  completeAppointment,
+  getAllUsers
 };

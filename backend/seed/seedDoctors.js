@@ -28,7 +28,8 @@ const doctors = [
     about: "Dr. Richard James is an experienced general physician focused on preventive care, early diagnosis, and patient-friendly treatment plans.",
     fee: 50,
     image: "/doctors/doctor1.jpg",
-    available: true
+    available: true,
+    whatsappNumber: "+919876543210"
   },
   {
     name: "Dr. Emily Larson",
@@ -39,7 +40,8 @@ const doctors = [
     about: "Dr. Emily Larson specializes in women's health with a compassionate approach to gynecological care and wellness.",
     fee: 60,
     image: "/doctors/doctor2.jpg",
-    available: true
+    available: true,
+    whatsappNumber: "+919876543211"
   },
   {
     name: "Dr. Sarah Patel",
@@ -50,7 +52,8 @@ const doctors = [
     about: "Dr. Sarah Patel is a skilled dermatologist offering treatments for skin, hair, and cosmetic concerns with evidence-based care.",
     fee: 55,
     image: "/doctors/doctor3.jpg",
-    available: true
+    available: true,
+    whatsappNumber: "+919876543212"
   },
   {
     name: "Dr. Andrew Williams",
@@ -166,9 +169,10 @@ const seedDoctors = async () => {
     const hashedPassword = await bcrypt.hash('doctor123', 10);
 
     // Add password to all doctors
-    const doctorsWithPassword = doctors.map(doctor => ({
+    const doctorsWithPassword = doctors.map((doctor, index) => ({
       ...doctor,
-      password: hashedPassword
+      password: hashedPassword,
+      whatsappNumber: doctor.whatsappNumber || `+9198765432${String(index).padStart(2, '0')}`
     }));
 
     // Insert new doctors

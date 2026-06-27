@@ -22,8 +22,8 @@ const Navbar = () => {
           {/* Logo */}
           <Logo size="large" />
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation - Center */}
+          <div className="hidden md:flex items-center space-x-8 flex-1 justify-center">
             <NavLink 
               to="/" 
               className={({ isActive }) => 
@@ -59,7 +59,19 @@ const Navbar = () => {
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3 sm:space-x-4">
+            <Link
+              to="/doctor/login"
+              className="hidden sm:inline-block text-sm text-textMuted hover:text-primary transition font-medium"
+            >
+              For Doctors
+            </Link>
+            <Link
+              to="/admin/login"
+              className="hidden sm:inline-block text-sm text-textMuted hover:text-primary transition font-medium"
+            >
+              Admin
+            </Link>
             {!user ? (
               <Link 
                 to="/login"
@@ -152,6 +164,20 @@ const Navbar = () => {
             >
               Contact
             </NavLink>
+            <Link
+              to="/doctor/login"
+              className="block py-2 text-textPrimary hover:text-primary"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              For Doctors
+            </Link>
+            <Link
+              to="/admin/login"
+              className="block py-2 text-textPrimary hover:text-primary"
+              onClick={() => setShowMobileMenu(false)}
+            >
+              Admin
+            </Link>
           </div>
         )}
       </div>

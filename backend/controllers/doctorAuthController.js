@@ -73,13 +73,14 @@ const getDoctorProfile = async (req, res) => {
 // Update doctor profile
 const updateDoctorProfile = async (req, res) => {
   try {
-    const { about, fee, available, experience } = req.body;
+    const { about, fee, available, experience, whatsappNumber } = req.body;
 
     const updateData = {};
     if (about !== undefined) updateData.about = about;
     if (fee !== undefined) updateData.fee = Number(fee);
     if (available !== undefined) updateData.available = available;
     if (experience !== undefined) updateData.experience = experience;
+    if (whatsappNumber !== undefined) updateData.whatsappNumber = whatsappNumber;
 
     const doctor = await Doctor.findByIdAndUpdate(
       req.doctorId,

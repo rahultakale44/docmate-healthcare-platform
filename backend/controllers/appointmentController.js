@@ -1,17 +1,27 @@
 const Appointment = require('../models/appointmentModel');
 const Doctor = require('../models/doctorModel');
 const User = require('../models/userModel');
+const { generateMeetingLink } = require('../utils/meetingService');
+const { generateWhatsAppLink } = require('../utils/whatsappService');
 
 // Book Appointment
 const bookAppointment = async (req, res) => {
   try {
-    const { doctorId, slotDate, slotTime } = req.body;
+    const { doctorId, slotDate, slotTime, appointmentMode = 'Clinic Visit' } = req.body;
 
     // Validate fields
     if (!doctorId || !slotDate || !slotTime) {
       return res.status(400).json({ 
         success: false, 
         message: 'Please provide all required fields' 
+      });
+    }
+
+    const validModes = ['Clinic Visit', 'Video Consultation'];
+    if (!validModes.includes(appointmentMode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid appointment mode'
       });
     }
 
@@ -58,6 +68,7 @@ const bookAppointment = async (req, res) => {
       doctorId,
       slotDate,
       slotTime,
+      appointmentMode,
       userData: {
         name: user.name,
         email: user.email,
@@ -73,8 +84,24 @@ const bookAppointment = async (req, res) => {
         image: doctor.image
       },
       amount: doctor.fee,
-      date: Date.now()
+      date: Date.now(),
+      paymentStatus: 'Pending'
     });
+
+    // Generate meeting link for video consultation
+    if (appointmentMode === 'Video Consultation') {
+      appointment.meetingLink = generateMeetingLink(appointment._id);
+    }
+
+    // Generate WhatsApp link for contacting doctor
+    if (doctor.whatsappNumber) {
+      const message = appointmentMode === 'Video Consultation'
+        ? `Hello Doctor, I have booked a DocMate video consultation on ${slotDate} at ${slotTime}.`
+        : `Hello Doctor, I have booked a DocMate appointment on ${slotDate} at ${slotTime}.`;
+      appointment.whatsappLink = generateWhatsAppLink(doctor.whatsappNumber, message);
+    }
+
+    await appointment.save();
 
     // Update doctor slots_booked
     if (!slots_booked[slotDate]) {

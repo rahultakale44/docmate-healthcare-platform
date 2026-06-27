@@ -110,6 +110,9 @@ const ManageAppointments = () => {
                       <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Doctor</th>
                       <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Date & Time</th>
                       <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Fee</th>
+                      <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Mode</th>
+                      <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Meeting Link</th>
+                      <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Payment</th>
                       <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Status</th>
                       <th className="text-left py-4 px-6 text-sm font-semibold text-textPrimary">Actions</th>
                     </tr>
@@ -163,6 +166,33 @@ const ManageAppointments = () => {
                           <p className="text-sm font-medium text-textPrimary">
                             ${appointment.amount}
                           </p>
+                        </td>
+                        <td className="py-4 px-6">
+                          <p className="text-sm text-textPrimary">
+                            {appointment.appointmentMode || 'Clinic Visit'}
+                          </p>
+                        </td>
+                        <td className="py-4 px-6">
+                          {appointment.meetingLink ? (
+                            <span className="inline-block px-3 py-1 bg-green-100 text-green-600 text-xs font-semibold rounded-full">
+                              Available
+                            </span>
+                          ) : (
+                            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-500 text-xs font-semibold rounded-full">
+                              Not available
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-4 px-6">
+                          <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full ${
+                            appointment.paymentStatus === 'Paid'
+                              ? 'bg-green-100 text-green-600'
+                              : appointment.paymentStatus === 'Failed'
+                              ? 'bg-red-100 text-red-600'
+                              : 'bg-yellow-100 text-yellow-600'
+                          }`}>
+                            {appointment.paymentStatus || 'Pending'}
+                          </span>
                         </td>
                         <td className="py-4 px-6">
                           {appointment.cancelled ? (

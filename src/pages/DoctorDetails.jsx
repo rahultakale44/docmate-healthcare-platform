@@ -12,6 +12,7 @@ const DoctorDetails = () => {
   const [imageError, setImageError] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
+  const [appointmentMode, setAppointmentMode] = useState('Clinic Visit');
   const [bookingDays, setBookingDays] = useState([]);
 
   // Load doctors if not already loaded
@@ -71,7 +72,7 @@ const DoctorDetails = () => {
     // Format date as MM/DD/YYYY
     const formattedDate = selectedDate.toLocaleDateString('en-US');
 
-    const result = await bookAppointmentAPI(doctor._id, formattedDate, selectedTime);
+    const result = await bookAppointmentAPI(doctor._id, formattedDate, selectedTime, appointmentMode);
     
     if (result.success) {
       alert('Appointment booked successfully!');
@@ -166,6 +167,32 @@ const DoctorDetails = () => {
         {/* Booking Slots Section */}
         <div className="bg-white border border-cardBorder rounded-2xl p-8">
           <h2 className="text-2xl font-bold text-textPrimary mb-6">Booking Slots</h2>
+
+          {/* Appointment Mode */}
+          <div className="mb-8">
+            <h3 className="font-semibold text-textPrimary mb-4">Appointment Mode</h3>
+            <div className="flex flex-wrap gap-3">
+              {['Clinic Visit', 'Video Consultation'].map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setAppointmentMode(mode)}
+                  className={`px-5 py-2 rounded-lg border-2 transition font-medium ${
+                    appointmentMode === mode
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-cardBorder hover:border-primary text-textPrimary'
+                  }`}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+            {appointmentMode === 'Video Consultation' && (
+              <p className="text-sm text-textMuted mt-3">
+                Connect with your doctor through an online video consultation. A meeting link will be shared after booking.
+              </p>
+            )}
+          </div>
 
           {/* Date Selection */}
           <div className="mb-8">

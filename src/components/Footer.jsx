@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-50 border-t border-gray-200 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo and Description */}
           <div className="col-span-1 md:col-span-1">
             <div className="mb-4">
@@ -38,6 +38,28 @@ const Footer = () => {
               <li>
                 <Link to="/contact" className="text-textMuted hover:text-primary transition text-sm">
                   Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Portals */}
+          <div>
+            <h3 className="font-semibold text-textPrimary mb-4">Portals</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/login" className="text-textMuted hover:text-primary transition text-sm">
+                  Patient Login
+                </Link>
+              </li>
+              <li>
+                <Link to="/doctor/login" className="text-textMuted hover:text-primary transition text-sm">
+                  Doctor Login
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin/login" className="text-textMuted hover:text-primary transition text-sm">
+                  Admin Login
                 </Link>
               </li>
             </ul>

@@ -139,13 +139,14 @@ const AppContextProvider = ({ children }) => {
   };
 
   // Book appointment
-  const bookAppointment = async (doctorId, slotDate, slotTime) => {
+  const bookAppointment = async (doctorId, slotDate, slotTime, appointmentMode = 'Clinic Visit') => {
     try {
       setLoading(true);
       const response = await api.post('/api/appointments/book', {
         doctorId,
         slotDate,
-        slotTime
+        slotTime,
+        appointmentMode
       });
       
       if (response.data.success) {

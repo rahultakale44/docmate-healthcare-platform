@@ -7,7 +7,8 @@ const {
   updateDoctorAvailability,
   getAllAppointments,
   cancelAppointment,
-  completeAppointment
+  completeAppointment,
+  getAllUsers
 } = require('../controllers/adminController');
 const adminAuth = require('../middleware/adminMiddleware');
 
@@ -22,6 +23,7 @@ router.get('/doctors', adminAuth, getAllDoctors);
 router.post('/doctors', adminAuth, addDoctor);
 router.patch('/doctors/:id/availability', adminAuth, updateDoctorAvailability);
 router.get('/appointments', adminAuth, getAllAppointments);
+router.get('/users', adminAuth, getAllUsers);
 router.patch('/appointments/:id/cancel', adminAuth, cancelAppointment);
 router.patch('/appointments/:id/complete', adminAuth, completeAppointment);
 

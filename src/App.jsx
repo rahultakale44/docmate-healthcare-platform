@@ -16,6 +16,12 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AddDoctor from './pages/admin/AddDoctor';
 import ManageDoctors from './pages/admin/ManageDoctors';
 import ManageAppointments from './pages/admin/ManageAppointments';
+import ManageUsers from './pages/admin/ManageUsers';
+import DoctorLogin from './pages/doctor/DoctorLogin';
+import DoctorDashboard from './pages/doctor/DoctorDashboard';
+import DoctorAppointments from './pages/doctor/DoctorAppointments';
+import DoctorProfile from './pages/doctor/DoctorProfile';
+import DoctorProtectedRoute from './components/doctor/DoctorProtectedRoute';
 
 function App() {
   return (
@@ -53,6 +59,41 @@ function App() {
             <ProtectedAdminRoute>
               <ManageAppointments />
             </ProtectedAdminRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedAdminRoute>
+              <ManageUsers />
+            </ProtectedAdminRoute>
+          }
+        />
+
+        {/* Doctor Routes - No Navbar/Footer */}
+        <Route path="/doctor/login" element={<DoctorLogin />} />
+        <Route
+          path="/doctor/dashboard"
+          element={
+            <DoctorProtectedRoute>
+              <DoctorDashboard />
+            </DoctorProtectedRoute>
+          }
+        />
+        <Route
+          path="/doctor/appointments"
+          element={
+            <DoctorProtectedRoute>
+              <DoctorAppointments />
+            </DoctorProtectedRoute>
+          }
+        />
+        <Route
+          path="/doctor/profile"
+          element={
+            <DoctorProtectedRoute>
+              <DoctorProfile />
+            </DoctorProtectedRoute>
           }
         />
 

@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
 
 const Login = () => {
@@ -182,6 +182,22 @@ const Login = () => {
               >
                 {isSignUp ? 'Login here' : 'Sign up here'}
               </button>
+            </p>
+          </div>
+
+          {/* Portal Links */}
+          <div className="mt-6 pt-6 border-t border-gray-200 text-center space-y-2">
+            <p className="text-textMuted text-sm">
+              Are you a doctor?{' '}
+              <Link to="/doctor/login" className="text-primary font-medium hover:underline">
+                Doctor Login
+              </Link>
+            </p>
+            <p className="text-textMuted text-sm">
+              Admin access?{' '}
+              <Link to="/admin/login" className="text-primary font-medium hover:underline">
+                Admin Login
+              </Link>
             </p>
           </div>
         </div>

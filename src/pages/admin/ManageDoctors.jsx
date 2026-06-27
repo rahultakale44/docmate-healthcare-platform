@@ -118,7 +118,8 @@ const ManageDoctors = () => {
                     <h3 className="text-lg font-bold text-textPrimary mb-1">
                       {doctor.name}
                     </h3>
-                    <p className="text-sm text-textMuted mb-2">{doctor.speciality}</p>
+                    <p className="text-sm text-textMuted mb-1">{doctor.speciality}</p>
+                    <p className="text-xs text-textMuted mb-1">{doctor.email}</p>
                     <p className="text-xs text-textMuted mb-3">{doctor.degree}</p>
                     
                     <div className="flex items-center justify-between mb-4">
