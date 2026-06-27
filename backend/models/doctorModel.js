@@ -7,8 +7,11 @@ const doctorSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
-    unique: true
+    unique: true,
+    sparse: true
+  },
+  password: {
+    type: String
   },
   speciality: {
     type: String,
@@ -41,6 +44,10 @@ const doctorSchema = new mongoose.Schema({
   available: {
     type: Boolean,
     default: true
+  },
+  earnings: {
+    type: Number,
+    default: 0
   },
   slots_booked: {
     type: Object,

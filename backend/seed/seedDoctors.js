@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const bcrypt = require('bcryptjs');
 const Doctor = require('../models/doctorModel');
 
 // Load env variables
@@ -20,6 +21,7 @@ const connectDB = async () => {
 const doctors = [
   {
     name: "Dr. Richard James",
+    email: "doctor1@docmate.com",
     speciality: "General Physician",
     degree: "MBBS, MD",
     experience: "8 Years",
@@ -30,6 +32,7 @@ const doctors = [
   },
   {
     name: "Dr. Emily Larson",
+    email: "doctor2@docmate.com",
     speciality: "Gynecologist",
     degree: "MBBS, MS",
     experience: "10 Years",
@@ -40,6 +43,7 @@ const doctors = [
   },
   {
     name: "Dr. Sarah Patel",
+    email: "doctor3@docmate.com",
     speciality: "Dermatologist",
     degree: "MBBS, MD (Dermatology)",
     experience: "7 Years",
@@ -50,6 +54,7 @@ const doctors = [
   },
   {
     name: "Dr. Andrew Williams",
+    email: "doctor4@docmate.com",
     speciality: "Gastroenterologist",
     degree: "MBBS, DM (Gastroenterology)",
     experience: "12 Years",
@@ -60,6 +65,7 @@ const doctors = [
   },
   {
     name: "Dr. Amelia Hill",
+    email: "doctor5@docmate.com",
     speciality: "Gastroenterologist",
     degree: "MBBS, DM",
     experience: "9 Years",
@@ -70,6 +76,7 @@ const doctors = [
   },
   {
     name: "Dr. Ryan Martinez",
+    email: "doctor6@docmate.com",
     speciality: "Gynecologist",
     degree: "MBBS, MS (OB/GYN)",
     experience: "11 Years",
@@ -80,6 +87,7 @@ const doctors = [
   },
   {
     name: "Dr. Priya Sharma",
+    email: "doctor7@docmate.com",
     speciality: "Pediatrician",
     degree: "MBBS, MD (Pediatrics)",
     experience: "6 Years",
@@ -90,6 +98,7 @@ const doctors = [
   },
   {
     name: "Dr. Arjun Mehta",
+    email: "doctor8@docmate.com",
     speciality: "Neurologist",
     degree: "MBBS, DM (Neurology)",
     experience: "15 Years",
@@ -100,6 +109,7 @@ const doctors = [
   },
   {
     name: "Dr. Kavya Nair",
+    email: "doctor9@docmate.com",
     speciality: "Dermatologist",
     degree: "MBBS, MD (Dermatology)",
     experience: "8 Years",
@@ -110,6 +120,7 @@ const doctors = [
   },
   {
     name: "Dr. Rohan Kapoor",
+    email: "doctor10@docmate.com",
     speciality: "General Physician",
     degree: "MBBS, MD",
     experience: "5 Years",
@@ -120,6 +131,7 @@ const doctors = [
   },
   {
     name: "Dr. Meera Iyer",
+    email: "doctor11@docmate.com",
     speciality: "Pediatrician",
     degree: "MBBS, MD (Pediatrics)",
     experience: "9 Years",
@@ -130,6 +142,7 @@ const doctors = [
   },
   {
     name: "Dr. Kabir Joshi",
+    email: "doctor12@docmate.com",
     speciality: "Neurologist",
     degree: "MBBS, DM (Neurology)",
     experience: "13 Years",
@@ -149,9 +162,19 @@ const seedDoctors = async () => {
     await Doctor.deleteMany({});
     console.log('Existing doctors deleted');
 
+    // Hash password for all doctors
+    const hashedPassword = await bcrypt.hash('doctor123', 10);
+
+    // Add password to all doctors
+    const doctorsWithPassword = doctors.map(doctor => ({
+      ...doctor,
+      password: hashedPassword
+    }));
+
     // Insert new doctors
-    await Doctor.insertMany(doctors);
+    await Doctor.insertMany(doctorsWithPassword);
     console.log('12 doctors inserted successfully');
+    console.log('Default password for all doctors: doctor123');
 
     console.log('Database seeded successfully!');
     process.exit(0);
